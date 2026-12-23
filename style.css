@@ -18,6 +18,8 @@ body {
 }
 
 main {
+  position: relative;
+  z-index: 1;               /* sits above the flying avatars */
   max-width: 440px;
   margin: 0 auto;
   padding: 32px 20px;
@@ -72,3 +74,46 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 
 #answerBox, #judgeBox, #revealBox { display: flex; flex-direction: column; gap: 12px; }
+
+/* ---------- profile picture picker ---------- */
+.avatar-picker { display: flex; align-items: center; gap: 16px; }
+.avatar-preview {
+  width: 80px; height: 80px; flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px dashed var(--accent);
+  display: grid; place-items: center;
+  overflow: hidden;
+  color: var(--muted); font-size: 1.8rem;
+}
+.avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-buttons { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.avatar-buttons button { padding: 8px; font-size: 0.9rem; }
+
+.preset-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+button.preset {
+  width: 64px; height: 64px; padding: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background: none;
+  overflow: hidden;
+}
+button.preset:hover { border-color: var(--accent); }
+button.preset img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- flying avatars ---------- */
+#arena {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;     /* never blocks clicks */
+  z-index: 0;
+}
+.flyer { position: absolute; top: 0; left: 0; will-change: transform; }
+.flyer img {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 3px solid var(--accent);
+  background: white;
+}

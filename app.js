@@ -147,12 +147,19 @@ async function judge(correct) {
   } finally { busy = false; }
 }
 
+async function endGame() {
+  if (!confirm("End the game for both players?")) return;
+  await updateDoc(roomRef(roomCode), { status: "ended" });
+}
+
 /* ---------- rendering (runs on every database change) ---------- */
 function render(room) {
   if (room.status === "waiting") {
     $("lobbyCode").textContent = roomCode;
     return showScreen("lobby");
   }
+
+  if (room.status === "ended") return renderResults(room, true);
 
   const totalRounds = room.order.length * 2;
   if (room.round >= totalRounds) return renderResults(room);
@@ -215,10 +222,13 @@ function render(room) {
   }
 }
 
-function renderResults(room) {
+function renderResults(room, endedEarly = false) {
   const { p1, p2 } = room.scores;
-  $("winner").textContent =
-    p1 === p2 ? "It's a tie!" : `${p1 > p2 ? room.names.p1 : room.names.p2} knows their partner better!`;
+  $("winner").textContent = endedEarly
+    ? "Game ended"
+    : p1 === p2
+      ? "It's a tie!"
+      : `${p1 > p2 ? room.names.p1 : room.names.p2} knows their partner better!`;
   $("finalScores").textContent = `${room.names.p1}: ${p1} | ${room.names.p2}: ${p2}`;
   showScreen("results");
 }
@@ -232,6 +242,7 @@ $("submitBtn").addEventListener("click", () => run(submitAnswer));
 $("yesBtn").addEventListener("click", () => run(() => judge(true)));
 $("noBtn").addEventListener("click", () => run(() => judge(false)));
 $("answerInput").addEventListener("keydown", (e) => { if (e.key === "Enter") run(submitAnswer); });
+$("endBtn").addEventListener("click", () => run(endGame));
 
 /* ---------- restore session after a refresh ---------- */
 const saved = JSON.parse(sessionStorage.getItem("kmg-session") || "null");

@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Flying profile pictures live here (behind the game) -->
+  <div id="arena" aria-hidden="true"></div>
+
   <main>
     <h1>How well do you know me?</h1>
     <p id="error" class="error" role="alert"></p>
@@ -16,6 +19,22 @@
       <label>Your name
         <input id="name" maxlength="20" autocomplete="off">
       </label>
+
+      <!-- Profile picture picker -->
+      <div class="avatar-picker">
+        <div class="avatar-preview">
+          <img id="avatarPreview" class="hidden" alt="Your profile picture">
+          <span id="avatarPlaceholder">?</span>
+        </div>
+        <div class="avatar-buttons">
+          <button type="button" id="uploadBtn" class="secondary">Upload a photo</button>
+          <button type="button" id="presetBtn" class="secondary">Choose from ours</button>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" class="hidden">
+      </div>
+      <div id="presetGrid" class="preset-grid hidden"></div>
+      <p class="hint">Optional. If you skip it, you'll get a colored circle with your initial.</p>
+
       <button id="createBtn">Create game</button>
       <p class="hint">or join a friend's game</p>
       <label>Room code
@@ -57,8 +76,6 @@
         <button id="yesBtn">Yes, +1</button>
         <button id="noBtn" class="secondary">No, +0</button>
       </div>
-
-      <p id="waitingMsg" class="hint hidden"></p>
 
       <p id="waitingMsg" class="hint hidden"></p>
       <button id="endBtn" class="secondary">End game</button>

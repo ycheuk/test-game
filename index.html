@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Well Do You Know Me?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>How well do you know me?</h1>
+    <p id="error" class="error" role="alert"></p>
+
+    <!-- HOME: create or join a room -->
+    <section id="home">
+      <label>Your name
+        <input id="name" maxlength="20" autocomplete="off">
+      </label>
+      <button id="createBtn">Create game</button>
+      <p class="hint">or join a friend's game</p>
+      <label>Room code
+        <input id="code" maxlength="5" autocomplete="off">
+      </label>
+      <button id="joinBtn" class="secondary">Join game</button>
+    </section>
+
+    <!-- LOBBY: waiting for player 2 -->
+    <section id="lobby" class="hidden">
+      <p>Share this code with your friend:</p>
+      <div id="lobbyCode" class="big-code"></div>
+      <p class="hint">Waiting for them to join...</p>
+      <button id="cancelBtn" class="secondary">Cancel</button>
+    </section>
+
+    <!-- GAME: answering, waiting, and judging -->
+    <section id="game" class="hidden">
+      <div class="topbar">
+        <span id="progress"></span>
+        <span id="scoreboard"></span>
+      </div>
+
+      <h2 id="question"></h2>
+      <p id="prompt" class="hint"></p>
+
+      <div id="answerBox">
+        <input id="answerInput" maxlength="100" autocomplete="off" placeholder="Type your answer">
+        <button id="submitBtn">Submit answer</button>
+      </div>
+
+      <div id="revealBox" class="hidden">
+        <p><strong id="subjectLabel"></strong> <span id="realAnswer"></span></p>
+        <p><strong id="guesserLabel"></strong> <span id="guessAnswer"></span></p>
+      </div>
+
+      <div id="judgeBox" class="hidden">
+        <p>Did they get it right?</p>
+        <button id="yesBtn">Yes, +1</button>
+        <button id="noBtn" class="secondary">No, +0</button>
+      </div>
+
+      <p id="waitingMsg" class="hint hidden"></p>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="hidden">
+      <h2 id="winner"></h2>
+      <p id="finalScores"></p>
+      <button id="againBtn">Play again</button>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

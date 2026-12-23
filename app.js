@@ -20,16 +20,10 @@ const db = getFirestore(initializeApp(firebaseConfig));
    Write each one as a question about the OTHER person using {n}'s.
    The person being asked sees it as "your". Add as many as you like. */
 const QUESTIONS = [
-  "What is {n}'s favorite color?",
-  "What is {n}'s go-to comfort food?",
-  "What is {n}'s dream vacation destination?",
-  "What is {n}'s favorite movie?",
-  "What is {n}'s dream job?",
-  "What is {n}'s favorite season?",
-  "What superpower would {n} pick?",
-  "What is {n}'s most-played song lately?",
-  "Is {n} a morning person or a night owl?",
-  "What is {n}'s biggest pet peeve?"
+  "What is {n}'s favorite fast food?",
+  "What is {n}'s favorite fictional character?",
+  "What is {n}'s least favorite character?",
+  "What is {n}'s favorite movie/series genre?"
 ];
 const QUESTIONS_PER_GAME = 8; // each question is played twice (once per player)
 /* ====================================== */

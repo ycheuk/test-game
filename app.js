@@ -29,7 +29,7 @@ const QUESTIONS_PER_GAME = 8; // each question is played twice (once per player)
 /* ====================================== */
 
 /* ============ 3. AVATAR + ANIMATION SETTINGS ============ */
-const IMAGE_FOLDER = "images/";   // folder holding image1.png ... image5.png
+const IMAGE_FOLDER = "";   // folder holding image1.png ... image5.png
 const PRESET_COUNT = 5;           // how many provided images to look for
 const FLY_SIZE = 80;              // size of flying avatars (px)
 const BASE_SPEED = 70;            // drift speed (px per second). Lower = slower
